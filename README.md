@@ -17,7 +17,7 @@ Share price is **not** a direct input — it's replaced by the computed "MSTR es
 
 ### Preset buttons
 
-- **BTC price**: "Current" (re-fetches the live price), "$54k", "$49k", "$42k", "$39k", "$38k"
+- **BTC price**: "Current" (re-fetches the live price), "$49k", "$42k", "$39k", "$38k"
 - **FDSO**: "-2%", "-1%", "Current" (= the live FDSO value, or its hardcoded default if that's unavailable), "+1%", "+2%"
 - **mNAV**: "2x", "3x", "4x" (jumps the number field directly, even outside the slider's visible 0.70–1.00 track)
 
