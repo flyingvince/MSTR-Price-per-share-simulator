@@ -514,7 +514,7 @@
     debt: 22218000000,
     cash: 3225000000,
     btcPrice: 63948,
-    fdso: 433834000,
+    fdso: 438201000,
     mnav: 1.0
   };
 
@@ -808,14 +808,14 @@
   // already fetched every refresh via fetchMstrKpiLive() below (mstrActualPrice),
   // so FDSO recomputes off real live data and matches the site's figure exactly:
   // last verified 2026-09-15 against strategy.com/shares (FDSO = 424,501 thousand);
-  // figures below refreshed 2026-12-02 from user-supplied data (FDSO = 433,834 thousand
+  // figures below refreshed 2026-12-08 from user-supplied data (FDSO = 438,201 thousand
   // while no convert is in-the-money).
   // FDSO is recomputed from the live MSTR price on every refresh — no caching.
   const FDSO_LATEST_ROW = {
-    asOf: '2026-12-02', // strategy.com/shares "Latest Shares Column"
-    basicSharesOutstanding: 429904,
+    asOf: '2026-12-08', // strategy.com/shares "Latest Shares Column"
+    basicSharesOutstanding: 434276,
     optionsOutstanding: 3081,
-    rsuPsuUnvested: 849,
+    rsuPsuUnvested: 844,
     converts: [
       { shares: 5513, convPrice: 183.19 }, // 2028 convert
       { shares: 2231, convPrice: 672.40 }, // 2029 convert
