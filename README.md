@@ -63,7 +63,7 @@ The result is recomputed from the live MSTR price on **every** refresh — no ca
 
 - **MSTR estimated price** = BTC price × Net sats per share / 100,000,000 × mNAV
 - **MSTR actual price** — live, fetched from `api.strategy.com/btc/mstrKpiData` → `ufPrice` on load and on Reset (same request used for total debt outstanding)
-- **Implied mNAV** = MSTR actual price / MSTR estimated price — how the live market price compares to the model's estimate; distinct from the **mNAV** *input*, which feeds into the estimated-price formula above rather than being derived from it
+- **Implied mNAV** = MSTR actual price / MSTR estimated price, shown with 3 decimals (e.g. 1.095x) — how the live market price compares to the model's estimate; distinct from the **mNAV** *input*, which feeds into the estimated-price formula above rather than being derived from it
 
 Below these, the card has a second, blank spacer row (same markup/height as a real stat row, `aria-hidden`) so the card's overall height stays constant — it doesn't currently show any fields, reserved for future metrics.
 
