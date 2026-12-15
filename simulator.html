@@ -418,7 +418,7 @@
         <label for="mnavRange">mNAV</label>
         <div class="mnav-row">
           <div class="mnav-slider">
-            <input type="range" id="mnavRange" min="0.7" max="1.15" step="0.01" value="1.0">
+            <input type="range" id="mnavRange" min="0.9" max="1.10" step="0.005" value="1.0">
             <div class="mnav-mark" id="mnavMark" aria-hidden="true"><span>1.00x</span></div>
           </div>
           <input type="text" id="mnavNum" value="1.00">
@@ -741,15 +741,20 @@
     });
   }
 
+  // 2 decimals normally, 3 when the value sits on a half-step (e.g. 1.005).
+  function fmtMnav(val) {
+    return Math.round(val * 1000) % 10 ? val.toFixed(3) : val.toFixed(2);
+  }
+
   function bindMnavSync(fromRange) {
     if (fromRange) {
-      inputs.mnavNum.value = parseFloat(inputs.mnavRange.value).toFixed(2);
+      inputs.mnavNum.value = fmtMnav(parseFloat(inputs.mnavRange.value));
     } else {
       let val = parseFloat(inputs.mnavNum.value);
       if (isNaN(val)) val = 1;
       val = Math.max(0, val);
-      inputs.mnavRange.value = val; // browser clamps the visible thumb to the 0.7-1.15 track
-      inputs.mnavNum.value = val.toFixed(2);
+      inputs.mnavRange.value = val; // browser clamps the visible thumb to the 0.9-1.10 track
+      inputs.mnavNum.value = fmtMnav(val);
     }
   }
 
@@ -867,7 +872,7 @@
   document.querySelectorAll('.preset-btn[data-mnav-preset]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const val = parseFloat(btn.dataset.mnavPreset);
-      inputs.mnavRange.value = val; // clamps to the 0.7-1.15 track visually
+      inputs.mnavRange.value = val; // clamps to the 0.9-1.10 track visually
       inputs.mnavNum.value = val.toFixed(2);
       render();
     });
