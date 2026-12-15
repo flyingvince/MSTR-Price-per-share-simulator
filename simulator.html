@@ -630,7 +630,7 @@
     el('out-mstrPrice').textContent = (dataLoaded && r.valid) ? '$' + r.mstrPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-';
     el('out-mstrActual').textContent = (dataLoaded && mstrActualPrice != null) ? '$' + mstrActualPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '-';
     const impliedMnav = (mstrActualPrice != null && r.valid && r.mstrPrice > 0) ? mstrActualPrice / r.mstrPrice : null;
-    el('out-impliedMnav').textContent = (dataLoaded && impliedMnav != null) ? impliedMnav.toFixed(3) + 'x' : '-';
+    el('out-impliedMnav').textContent = (dataLoaded && impliedMnav != null) ? impliedMnav.toFixed(2) + 'x' : '-';
     el('center-num').textContent = (dataLoaded && r.valid) ? fmtInt(r.netSats) : '-';
 
     const warningBox = el('warningBox');
