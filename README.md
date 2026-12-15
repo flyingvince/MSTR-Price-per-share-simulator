@@ -11,7 +11,7 @@ A single-page HTML simulator that models Strategy's (MSTR, Nasdaq) theoretical s
 | Total debt outstanding (preferred + convertible) | $22,218,000,000 | |
 | USD cash reserve | $3,225,000,000 | |
 | Fully diluted shares outstanding (FDSO) | 443,749,000 shares | Recomputed live on load (see below); this is only the last-resort fallback |
-| mNAV | 1.0 | Slider range 0.90–1.10, step 0.005 (value shows 3 decimals on half-steps, e.g. 1.005), with a tick mark labelled 1.00x on the track; synced with an editable number field |
+| mNAV | 1.0 | Slider range 0.90–1.10, step 0.005 (value always shown with 3 decimals, e.g. 1.095), with a tick mark labelled 1.00x on the track; synced with an editable number field |
 
 Share price is **not** a direct input — it's replaced by the computed "MSTR estimated price" output.
 
